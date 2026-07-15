@@ -1,0 +1,7 @@
+[
+  { "id": "m1", "name": "公園入口大菇", "lat": 25.0340, "lng": 121.5645, "level": 5, "people": 12, "active": true,  "reportedAt": "2026-07-15T01:10:00Z" },
+  { "id": "m2", "name": "捷運站小菇",   "lat": 25.0418, "lng": 121.5665, "level": 2, "people": 3,  "active": true,  "reportedAt": "2026-07-15T00:40:00Z" },
+  { "id": "m3", "name": "河濱巨型菇",   "lat": 25.0288, "lng": 121.5520, "level": 6, "people": 27, "active": true,  "reportedAt": "2026-07-14T23:05:00Z" },
+  { "id": "m4", "name": "學校中菇",     "lat": 25.0375, "lng": 121.5588, "level": 3, "people": 8,  "active": false, "reportedAt": "2026-07-14T22:20:00Z" },
+  { "id": "m5", "name": "夜市迷你菇",   "lat": 25.0455, "lng": 121.5602, "level": 1, "people": 1,  "active": true,  "reportedAt": "2026-07-15T01:30:00Z" }
+]

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>皮克敏蘑菇地圖 · 雛形</title>
+  <!-- Leaflet（需要網路載入地圖圖磚與函式庫） -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🍄</span>
+      <div>
+        <h1>皮克敏蘑菇地圖</h1>
+        <span class="tag">雛形 Prototype · 玩家共筆版</span>
+      </div>
+    </div>
+    <div class="stats" id="stats">
+      <div class="stat"><b id="stat-total">0</b><span>蘑菇數</span></div>
+      <div class="stat"><b id="stat-active">0</b><span>進行中</span></div>
+      <div class="stat"><b id="stat-people">0</b><span>總打菇人數</span></div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <div id="map"></div>
+
+    <aside class="panel">
+      <div class="panel-actions">
+        <button id="btn-report" class="primary">＋ 回報新蘑菇</button>
+        <button id="btn-locate" title="定位到我的位置">📍</button>
+      </div>
+
+      <div class="filters">
+        <input id="search" type="search" placeholder="搜尋名稱 / 地點…" />
+        <select id="filter-level">
+          <option value="">全部難度</option>
+        </select>
+        <label class="chk"><input type="checkbox" id="filter-active" /> 只看進行中</label>
+      </div>
+
+      <div class="list-head">
+        <span>蘑菇清單</span>
+        <select id="sort">
+          <option value="people">依打菇人數</option>
+          <option value="level">依難度</option>
+          <option value="recent">依回報時間</option>
+        </select>
+      </div>
+
+      <ul id="list" class="list"></ul>
+    </aside>
+  </main>
+
+  <!-- 回報 / 編輯蘑菇的對話框 -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <h2 id="modal-title">回報新蘑菇</h2>
+      <p class="hint" id="modal-hint">在地圖上點一下選擇位置，或直接填寫資料。</p>
+      <label>蘑菇名稱（選填）
+        <input id="f-name" type="text" placeholder="例如：公園入口大菇" />
+      </label>
+      <label>種類 / 難度（花瓣數）
+        <select id="f-level"></select>
+      </label>
+      <label>目前打菇人數
+        <input id="f-people" type="number" min="0" value="1" />
+      </label>
+      <label class="chk"><input id="f-active" type="checkbox" checked /> 進行中（尚未打完）</label>
+      <div class="modal-actions">
+        <button id="f-cancel">取消</button>
+        <button id="f-save" class="primary">儲存</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
